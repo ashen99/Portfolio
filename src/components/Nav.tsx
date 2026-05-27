@@ -1,0 +1,75 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const links = [
+  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Blog", href: "/#blog" },
+  { label: "Contact", href: "/#contact" },
+];
+
+export default function Nav() {
+  const pathname = usePathname();
+
+  return (
+    <nav className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-max">
+      <div className="flex items-center gap-5 px-5 py-3 rounded-2xl bg-white/10 backdrop-blur-2xl border border-white/30 shadow-lg shadow-black/10 ring-1 ring-white/20">
+
+        {/* Avatar + name */}
+        <Link href="/" className="flex items-center gap-2.5 shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-violet-500 flex items-center justify-center text-white text-[11px] font-bold">
+            AP
+          </div>
+          <span className="text-sm font-semibold text-slate-900 hidden sm:block">
+            Ashen Perera
+          </span>
+        </Link>
+
+        {/* Divider */}
+        <div className="w-px h-4 bg-slate-200" />
+
+        {/* Nav links */}
+        <div className="flex items-center gap-0.5">
+          {links.map(({ label, href }) => {
+            const isActive =
+              href.startsWith("/") && !href.startsWith("/#")
+                ? pathname === href
+                : false;
+            return (
+              <Link
+                key={label}
+                href={href}
+                className={`px-3 py-1.5 text-sm rounded-xl transition-all ${
+                  isActive
+                    ? "text-black font-semibold"
+                    : "text-slate-700 hover:text-black"
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Divider */}
+        <div className="w-px h-4 bg-slate-200" />
+
+        {/* CTA */}
+        <Link
+          href="https://www.linkedin.com/in/ashen-perera-834747195/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-1.5 px-4 py-1.5 bg-violet-500 hover:bg-violet-600 text-white text-sm font-semibold rounded-xl transition-all duration-200 shrink-0"
+        >
+          Work with me
+          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </Link>
+
+      </div>
+    </nav>
+  );
+}
