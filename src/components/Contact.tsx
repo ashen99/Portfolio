@@ -5,8 +5,7 @@ import Link from "next/link";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-// Replace YOUR_FORM_ID after creating a form at https://formspree.io
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT!;
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
