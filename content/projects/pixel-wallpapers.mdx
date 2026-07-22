@@ -1,0 +1,68 @@
+---
+title: "Pixel Wallpaper Generator"
+description: "A full-stack SaaS that turns text prompts into downloadable pixel-art wallpapers."
+fullDescription: "A full-stack SaaS that turns a text description into a downloadable pixel-art wallpaper. An AI image model generates the scene, then a custom Sharp pipeline (downscale → palette quantization → integer nearest-neighbor upscale) renders true pixel art at your monitor's native resolution. Includes Google auth, a credit-based free tier, one-time payments, and selectable style presets."
+tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "OpenAI", "Sharp"]
+github: "https://github.com/ashen99/pixel-wallpapers"
+live: "https://pixel-wallpapers.vercel.app"
+image: "/images/pixel-wallpapers.png"
+imageAlt: "Pixel Wallpapers landing page with the headline 'Turn any idea into a pixel-art wallpaper' and a sample snowy cabin wallpaper"
+gallery:
+  - src: "/images/pixel-wallpapers-generator.png"
+    alt: "The generator UI: a scenario prompt, format/style/resolution options, pixel-detail and palette-size sliders, and a generated snowy-cabin pixel-art wallpaper ready to download"
+date: "2026-07-22"
+featured: true
+architecture:
+  direction: LR
+  nodes:
+    - id: web
+      label: Next.js Web App
+    - id: auth
+      label: Google Auth
+    - id: api
+      label: API Routes
+    - id: openai
+      label: OpenAI Image
+    - id: sharp
+      label: Sharp Pipeline
+    - id: db
+      label: Supabase (DB + Auth)
+    - id: storage
+      label: Supabase Storage
+    - id: pay
+      label: Payments
+  edges:
+    - from: web
+      to: auth
+    - from: auth
+      to: db
+    - from: web
+      to: api
+    - from: api
+      to: openai
+      label: prompt
+    - from: openai
+      to: sharp
+      label: raw image
+    - from: sharp
+      to: storage
+      label: pixel art
+    - from: api
+      to: db
+      label: credits
+    - from: web
+      to: pay
+    - from: pay
+      to: db
+      label: add credits
+---
+
+## Overview
+
+Describe a scene in plain language and get back a true pixel-art wallpaper at your
+monitor's native resolution. An AI image model generates the base scene, then a
+custom Sharp pipeline renders crisp, palette-accurate pixel art.
+
+The Sharp pipeline is the core: **downscale → palette quantization → integer
+nearest-neighbor upscale**, which produces true pixel art rather than a blurry
+resize.

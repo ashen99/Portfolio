@@ -4,13 +4,36 @@ import matter from "gray-matter";
 
 const projectsDir = path.join(process.cwd(), "content/projects");
 
+export interface ArchitectureNode {
+  id: string;
+  label: string;
+}
+
+export interface ArchitectureEdge {
+  from: string;
+  to: string;
+  label?: string;
+}
+
+export interface ArchitectureData {
+  direction?: "LR" | "TB";
+  height?: number;
+  nodes: ArchitectureNode[];
+  edges: ArchitectureEdge[];
+}
+
 export interface Project {
   slug: string;
   title: string;
   description: string;
+  fullDescription?: string;
   tags: string[];
   github?: string;
   live?: string;
+  image?: string;
+  imageAlt?: string;
+  gallery?: { src: string; alt?: string }[];
+  architecture?: ArchitectureData;
   date: string;
   featured?: boolean;
   content: string;
