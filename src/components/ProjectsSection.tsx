@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getAllProjects } from "@/lib/projects";
 
 export default function ProjectsSection() {
@@ -35,8 +36,26 @@ export default function ProjectsSection() {
                 key={project.slug}
                 className="bg-white rounded-2xl p-6 border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all"
               >
+                {project.image && (
+                  <Link href={`/projects/${project.slug}`} className="block">
+                    <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-100 mb-4 -mt-1">
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt ?? project.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </Link>
+                )}
                 <h3 className="font-bold text-slate-900 text-lg mb-2">
-                  {project.title}
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="hover:text-blue-600 transition-colors"
+                  >
+                    {project.title}
+                  </Link>
                 </h3>
                 <p className="text-slate-500 text-sm mb-4 leading-relaxed">
                   {project.description}

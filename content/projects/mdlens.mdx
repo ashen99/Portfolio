@@ -1,0 +1,68 @@
+---
+title: "mdlens"
+description: "A desktop app that turns dense markdown files into beautiful, interactive documents — powered by your own Claude Code."
+fullDescription: "A local-first desktop app (plus a CLI and a hosted web build) that transforms long, hard-to-read markdown — specs, plans, CLAUDE.md, docs — into beautiful, interactive documents. It renders markdown live with an auto outline, collapsible sections, task checkboxes that write back to the source file, mermaid diagrams and syntax highlighting; and on demand it uses Claude to regenerate any file as a fully designed interactive HTML document (TL;DR, callouts, key-point cards, collapsibles and a closing summary) under one fixed design system, rendered in an isolated iframe. You can also select any sentence and ask Claude to explain it in context. AI runs through the user's own installed Claude Code — no API key to manage — with a bring-your-own-key hosted web variant. Packaged for macOS and Windows via Electron, with GitHub Actions release automation."
+tags: ["Electron", "Node.js", "Express", "Anthropic Claude", "Next.js", "Mermaid"]
+github: "https://github.com/ashen99/mdlens"
+live: "https://github.com/ashen99/mdlens/releases"
+image: "/images/mdlens.png"
+imageAlt: "The mdlens desktop app showing a file browser sidebar with markdown documents and a Claude Code connected status"
+gallery:
+  - src: "/images/mdlens-highlights.png"
+    alt: "mdlens Highlights view with a TL;DR callout, an 'Open as interactive document' action, and at-a-glance word and section counts"
+date: "2026-07-22"
+featured: true
+architecture:
+  direction: TB
+  height: 460
+  nodes:
+    - id: user
+      label: "User"
+    - id: electron
+      label: "Electron desktop shell"
+    - id: ui
+      label: "Web UI"
+    - id: server
+      label: "Local Server (Node / Express)"
+    - id: fs
+      label: "Markdown files"
+    - id: claude
+      label: "Claude Code CLI"
+  edges:
+    - from: user
+      to: ui
+      label: "interacts"
+    - from: electron
+      to: ui
+      label: "loads"
+    - from: electron
+      to: server
+      label: "launches"
+    - from: ui
+      to: server
+      label: "HTTP + SSE"
+    - from: server
+      to: fs
+      label: "read · watch · write"
+    - from: server
+      to: claude
+      label: "AI generation (no API key)"
+---
+
+## Overview
+
+Reading long spec and plan markdown files is slow and boring. mdlens turns any
+markdown — specs, plans, `CLAUDE.md`, design docs — into a document you can
+actually understand in under a minute, without scrolling walls of raw text.
+
+It renders markdown live with an outline, collapsible sections, mermaid diagrams,
+and interactive task checkboxes that write straight back to the source file. On
+demand, it hands the document to Claude and regenerates it as a designed,
+interactive HTML page — TL;DR first, then callouts, key-point cards, steps and a
+closing summary — so the essence lands instantly.
+
+The defining idea is a **fixed design system**: Claude only produces the content
+structure, while mdlens supplies one consistent theme, so every generated
+document looks identical and polished. AI runs through the user's **own local
+Claude Code — no API key** — and the whole thing ships as a cross-platform
+Electron desktop app (macOS + Windows) alongside a CLI and a hosted web build.
