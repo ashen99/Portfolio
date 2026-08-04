@@ -2,11 +2,19 @@
 
 @theme {
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* Dark surface ramp — ink-950 is the page base, 900 is a lifted section,
+     800 is a card sitting on either of them. */
+  --color-ink-950: #050510;
+  --color-ink-900: #0a0a16;
+  --color-ink-800: #101020;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #050510;
+  --foreground: #e2e8f0;
+  color-scheme: dark;
 }
 
 body {
@@ -15,37 +23,101 @@ body {
   font-family: var(--font-sans);
 }
 
-/* v1 — color-forward, darker */
-.hero-gradient-soft {
+/* Hero — dark aurora: near-black base with slow-drifting colour blooms */
+.hero-dark {
   background:
-    radial-gradient(ellipse 70% 65% at 2% 10%,   rgba(99, 102, 241, 0.75) 0%, transparent 62%),
-    radial-gradient(ellipse 65% 70% at 92% 88%,  rgba(251, 191, 36, 0.72) 0%, transparent 62%),
-    radial-gradient(ellipse 60% 55% at 58% 15%,  rgba(56, 189, 248, 0.42) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 65% at 50% 50%,  rgba(255,255,255,0.62)   0%, transparent 65%),
-    #d8d2f8;
+    radial-gradient(ellipse 60% 50% at 20% 28%, rgba(139, 92, 246, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 50% at 84% 46%, rgba(109, 40, 217, 0.26) 0%, transparent 62%),
+    radial-gradient(ellipse 45% 38% at 74% 8%,  rgba(217, 148,  92, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse 70% 45% at 50% 104%, rgba(56, 189, 248, 0.12) 0%, transparent 64%),
+    #050510;
 }
 
-/* v2 — lavender-mist: soft purple left · warm amber right · dominant white center bloom */
-.hero-gradient {
-  background:
-    radial-gradient(ellipse 78% 75% at -8%  -5%,  rgba(160, 105, 225, 0.72) 0%, transparent 64%),
-    radial-gradient(ellipse 75% 78% at 110% 110%, rgba(245, 182,  72, 0.70) 0%, transparent 64%),
-    radial-gradient(ellipse 75% 80% at  50%  50%, rgba(255, 255, 255, 0.96) 0%, transparent 60%),
-    radial-gradient(ellipse 52% 48% at 112%  -3%, rgba( 96, 175, 238, 0.42) 0%, transparent 52%),
-    #f4eeff;
+/* Vignette that pulls focus to the centre of the hero */
+.hero-vignette {
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 0%, rgba(5, 5, 16, 0.55) 78%, rgba(5, 5, 16, 0.9) 100%);
 }
+
+/* Film grain — keeps large flat gradients from banding */
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.14;
+}
+
+/* Drifting aurora blobs layered over .hero-dark */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(6%, -5%, 0) scale(1.15); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
+  50%      { transform: translate3d(-7%, 6%, 0) scale(0.92); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.95); }
+  50%      { transform: translate3d(4%, 7%, 0) scale(1.2); }
+}
+
+.blob-a { animation: drift-a 22s ease-in-out infinite; }
+.blob-b { animation: drift-b 28s ease-in-out infinite; }
+.blob-c { animation: drift-c 34s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-a, .blob-b, .blob-c { animation: none; }
+}
+
+/* Dark band — ambient glow behind the Process + Stack sections */
+.dark-band {
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 0%, rgba(139, 92, 246, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 45% at 88% 30%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(245, 182, 72, 0.10) 0%, transparent 60%),
+    #060812;
+}
+
+/* Logo marquee */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee-x 45s linear infinite;
+  will-change: transform;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* React Flow (architecture diagrams) — the bundled stylesheet is light-only */
+.react-flow__controls-button {
+  background: #101020;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  fill: #94a3b8;
+}
+.react-flow__controls-button:hover { background: #1c1c30; }
+.react-flow__attribution { background: transparent; }
+.react-flow__attribution a { color: #475569; }
 
 /* Blog article styles */
-.article-content h1 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; color: #0f172a; }
-.article-content h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; color: #0f172a; }
-.article-content h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #1e293b; }
-.article-content p { color: #475569; line-height: 1.8; margin-bottom: 1.25rem; font-size: 1.0625rem; }
-.article-content a { color: #38bdf8; text-decoration: underline; }
-.article-content ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; color: #475569; }
-.article-content ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1.25rem; color: #475569; }
+.article-content h1 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; color: #ffffff; }
+.article-content h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; color: #ffffff; }
+.article-content h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #e2e8f0; }
+.article-content p { color: #94a3b8; line-height: 1.8; margin-bottom: 1.25rem; font-size: 1.0625rem; }
+.article-content a { color: #a78bfa; text-decoration: underline; text-underline-offset: 3px; }
+.article-content a:hover { color: #c4b5fd; }
+.article-content ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; color: #94a3b8; }
+.article-content ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1.25rem; color: #94a3b8; }
 .article-content li { margin-bottom: 0.4rem; line-height: 1.7; }
-.article-content code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 0.25rem; font-size: 0.875rem; color: #0f172a; }
-.article-content pre { background: #0f172a; color: #e2e8f0; padding: 1.25rem; border-radius: 0.75rem; overflow-x: auto; margin-bottom: 1.25rem; }
-.article-content pre code { background: transparent; padding: 0; color: inherit; }
-.article-content blockquote { border-left: 3px solid #38bdf8; padding-left: 1rem; color: #64748b; font-style: italic; margin-bottom: 1.25rem; }
-.article-content hr { border-color: #e2e8f0; margin: 2rem 0; }
+.article-content strong { color: #e2e8f0; }
+.article-content code { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.08); padding: 0.15rem 0.4rem; border-radius: 0.25rem; font-size: 0.875rem; color: #e2e8f0; }
+.article-content pre { background: #0a0a16; border: 1px solid rgba(255, 255, 255, 0.1); color: #e2e8f0; padding: 1.25rem; border-radius: 0.75rem; overflow-x: auto; margin-bottom: 1.25rem; }
+.article-content pre code { background: transparent; border: 0; padding: 0; color: inherit; }
+.article-content blockquote { border-left: 3px solid #a78bfa; padding-left: 1rem; color: #94a3b8; font-style: italic; margin-bottom: 1.25rem; }
+.article-content hr { border-color: rgba(255, 255, 255, 0.1); margin: 2rem 0; }

@@ -36,18 +36,21 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-slate-50 py-28 px-6">
+    <section id="contact" className="bg-ink-900 py-28 px-6">
       <div className="max-w-xl mx-auto">
 
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-sm font-semibold uppercase tracking-widest text-violet-500 mb-4">
+          <p className="text-sm font-semibold uppercase tracking-widest text-violet-400 mb-4">
             Contact
           </p>
-          <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-4">
-            Let&apos;s build something.
+          <h2 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
+            Let&apos;s build{" "}
+            <span className="font-serif font-normal italic text-[#e0b088]">
+              something.
+            </span>
           </h2>
-          <p className="text-base text-slate-500 leading-relaxed">
+          <p className="text-base text-slate-400 leading-relaxed">
             Have a project in mind? Drop me a message and I&apos;ll get back to you.
           </p>
         </div>
@@ -55,16 +58,16 @@ export default function Contact() {
         {/* Form */}
         {status === "success" ? (
           <div className="text-center py-16">
-            <div className="w-12 h-12 rounded-full bg-violet-100 flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <div className="w-12 h-12 rounded-full bg-violet-400/10 border border-violet-400/30 flex items-center justify-center mx-auto mb-4">
+              <svg className="w-6 h-6 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Message sent!</h3>
-            <p className="text-slate-500 text-sm mb-6">I&apos;ll get back to you as soon as possible.</p>
+            <h3 className="text-lg font-bold text-white mb-2">Message sent!</h3>
+            <p className="text-slate-400 text-sm mb-6">I&apos;ll get back to you as soon as possible.</p>
             <button
               onClick={() => setStatus("idle")}
-              className="text-sm text-violet-500 hover:text-violet-700 font-medium transition-colors"
+              className="text-sm text-violet-400 hover:text-violet-300 font-medium transition-colors"
             >
               Send another message
             </button>
@@ -73,7 +76,7 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+                <label className="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">
                   Name
                 </label>
                 <input
@@ -81,11 +84,11 @@ export default function Contact() {
                   name="name"
                   required
                   placeholder="Your name"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/[0.04] text-white text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-400/70 focus:border-transparent hover:border-white/20 transition-all"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+                <label className="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">
                   Email
                 </label>
                 <input
@@ -93,13 +96,13 @@ export default function Contact() {
                   name="email"
                   required
                   placeholder="you@example.com"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/[0.04] text-white text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-400/70 focus:border-transparent hover:border-white/20 transition-all"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+              <label className="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">
                 Message
               </label>
               <textarea
@@ -107,12 +110,12 @@ export default function Contact() {
                 required
                 rows={5}
                 placeholder="Tell me about your project..."
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:border-transparent transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/[0.04] text-white text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-400/70 focus:border-transparent hover:border-white/20 transition-all resize-none"
               />
             </div>
 
             {status === "error" && (
-              <p className="text-sm text-red-500">
+              <p className="text-sm text-red-400">
                 Something went wrong. Please try again or email me directly.
               </p>
             )}
@@ -121,7 +124,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3 bg-slate-900 hover:bg-slate-700 disabled:opacity-60 text-white text-sm font-semibold rounded-full transition-all duration-200"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3 bg-violet-400 hover:bg-violet-300 disabled:opacity-60 text-ink-950 text-sm font-bold rounded-full ring-8 ring-violet-400/10 hover:ring-violet-400/20 transition-all duration-200"
               >
                 {status === "loading" ? (
                   <>
@@ -144,7 +147,7 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/ashen-perera-834747195/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-slate-500 hover:text-slate-900 font-medium transition-colors"
+                className="text-sm text-slate-400 hover:text-white font-medium transition-colors"
               >
                 Or connect on LinkedIn ↗
               </Link>
