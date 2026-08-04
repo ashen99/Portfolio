@@ -38,12 +38,12 @@ export default async function ProjectPage({
   return (
     <>
       <Nav />
-      <main className="min-h-screen bg-white pt-32 pb-24 px-6 overflow-x-clip">
+      <main className="min-h-screen bg-ink-950 pt-32 pb-24 px-6 overflow-x-clip">
         <div className="max-w-2xl mx-auto">
           {/* Back */}
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-slate-700 transition-colors mb-10"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-white transition-colors mb-10"
           >
             ← Back to projects
           </Link>
@@ -54,16 +54,16 @@ export default async function ProjectPage({
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs px-2.5 py-1 bg-slate-100 text-slate-500 rounded-full"
+                  className="text-xs px-2.5 py-1 bg-white/[0.04] text-slate-400 border border-white/10 rounded-full"
                 >
                   {tag}
                 </span>
               ))}
             </div>
-            <h1 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-4">
+            <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
               {project.title}
             </h1>
-            <p className="text-lg text-slate-500 leading-relaxed mb-5">
+            <p className="text-lg text-slate-400 leading-relaxed mb-5">
               {project.fullDescription ?? project.description}
             </p>
             <div className="flex gap-4">
@@ -72,7 +72,7 @@ export default async function ProjectPage({
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-slate-400 hover:text-slate-700 transition-colors"
+                  className="text-sm text-slate-500 hover:text-white transition-colors"
                 >
                   GitHub ↗
                 </a>
@@ -82,7 +82,7 @@ export default async function ProjectPage({
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-violet-500 hover:text-blue-700 transition-colors"
+                  className="text-sm text-violet-400 hover:text-violet-300 transition-colors"
                 >
                   Live ↗
                 </a>
@@ -92,7 +92,7 @@ export default async function ProjectPage({
 
           {/* Cover image */}
           {project.image && (
-            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-100 mb-10">
+            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/10 mb-10">
               <Image
                 src={project.image}
                 alt={project.imageAlt ?? project.title}
@@ -109,7 +109,7 @@ export default async function ProjectPage({
               {project.gallery.map((shot) => (
                 <div
                   key={shot.src}
-                  className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-slate-100 bg-slate-50"
+                  className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-ink-900"
                 >
                   <Image
                     src={shot.src}
@@ -127,10 +127,10 @@ export default async function ProjectPage({
           {project.architecture && (
             <section className="relative left-1/2 w-screen -translate-x-1/2 my-12">
               <div className="max-w-4xl mx-auto px-6">
-                <h2 className="text-2xl font-bold text-slate-900 mb-2">
+                <h2 className="text-2xl font-bold text-white mb-2">
                   Architecture
                 </h2>
-                <p className="text-sm text-slate-400 mb-4">
+                <p className="text-sm text-slate-500 mb-4">
                   A high-level view. Drag nodes, or use the controls to zoom.
                 </p>
                 <Architecture

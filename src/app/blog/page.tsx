@@ -15,23 +15,23 @@ export default function BlogPage() {
   return (
     <>
       <Nav />
-      <main className="min-h-screen bg-white pt-32 pb-24 px-6">
+      <main className="min-h-screen bg-ink-950 pt-32 pb-24 px-6">
         <div className="max-w-3xl mx-auto">
-          <p className="text-sm font-semibold uppercase tracking-widest text-violet-500 mb-2">
+          <p className="text-sm font-semibold uppercase tracking-widest text-violet-400 mb-2">
             Writing
           </p>
-          <h1 className="text-5xl font-black text-slate-900 mb-4">Blog</h1>
-          <p className="text-lg text-slate-500 mb-16 max-w-xl leading-relaxed">
+          <h1 className="text-5xl font-black text-white mb-4">Blog</h1>
+          <p className="text-lg text-slate-400 mb-16 max-w-xl leading-relaxed">
             Thoughts on software engineering, AI, and building products without
             the overhead.
           </p>
 
           {posts.length === 0 ? (
-            <div className="text-center py-24 text-slate-400 text-sm">
+            <div className="text-center py-24 text-slate-500 text-sm">
               Posts coming soon.
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-white/10">
               {posts.map((post) => (
                 <Link
                   key={post.slug}
@@ -39,7 +39,7 @@ export default function BlogPage() {
                   className="flex items-start justify-between py-6 group"
                 >
                   <div className="flex-1 pr-6">
-                    <h2 className="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors mb-1.5 text-lg">
+                    <h2 className="font-semibold text-white group-hover:text-violet-300 transition-colors mb-1.5 text-lg">
                       {post.title}
                     </h2>
                     <p className="text-sm text-slate-400 leading-relaxed mb-3">
@@ -49,7 +49,7 @@ export default function BlogPage() {
                       {post.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs px-2 py-0.5 bg-slate-100 text-slate-500 rounded-full"
+                          className="text-xs px-2 py-0.5 bg-white/[0.04] text-slate-400 border border-white/10 rounded-full"
                         >
                           {tag}
                         </span>
@@ -57,14 +57,14 @@ export default function BlogPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3 mt-1 shrink-0">
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-slate-500">
                       {new Date(post.date).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
                         year: "numeric",
                       })}
                     </span>
-                    <span className="text-slate-300 group-hover:text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                    <span className="text-slate-600 group-hover:text-violet-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
                       ↗
                     </span>
                   </div>

@@ -36,12 +36,12 @@ export default async function BlogPost({
   return (
     <>
       <Nav />
-      <main className="min-h-screen bg-white pt-32 pb-24 px-6">
+      <main className="min-h-screen bg-ink-950 pt-32 pb-24 px-6">
         <div className="max-w-2xl mx-auto">
           {/* Back */}
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-slate-700 transition-colors mb-10"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-white transition-colors mb-10"
           >
             ← Back to blog
           </Link>
@@ -52,16 +52,16 @@ export default async function BlogPost({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs px-2.5 py-1 bg-slate-100 text-slate-500 rounded-full"
+                  className="text-xs px-2.5 py-1 bg-white/[0.04] text-slate-400 border border-white/10 rounded-full"
                 >
                   {tag}
                 </span>
               ))}
             </div>
-            <h1 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-4">
+            <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
               {post.title}
             </h1>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-500">
               {new Date(post.date).toLocaleDateString("en-US", {
                 month: "long",
                 day: "numeric",

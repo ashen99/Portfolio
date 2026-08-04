@@ -1,6 +1,9 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Services from "@/components/Services";
+import Process from "@/components/Process";
+import Tools from "@/components/Tools";
 import ProjectsSection from "@/components/ProjectsSection";
 import BlogSection from "@/components/BlogSection";
 import Contact from "@/components/Contact";
@@ -13,6 +16,12 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <Services />
+        {/* Dark band — one continuous gradient behind both sections */}
+        <div className="dark-band">
+          <Process />
+          <Tools />
+        </div>
         <ProjectsSection />
         <BlogSection />
         <Contact />

@@ -66,14 +66,14 @@ function buildGraph(
       targetPosition: horizontal ? Position.Left : Position.Top,
       style: {
         width: NODE_WIDTH,
-        background: "#ffffff",
-        border: "1px solid #e2e8f0",
+        background: "#101020",
+        border: "1px solid rgba(255, 255, 255, 0.12)",
         borderRadius: 12,
         padding: "10px 14px",
         fontSize: 13,
         fontWeight: 600,
-        color: "#0f172a",
-        boxShadow: "0 1px 2px rgba(15, 23, 42, 0.06)",
+        color: "#e2e8f0",
+        boxShadow: "0 2px 8px rgba(0, 0, 0, 0.4)",
       },
     };
   });
@@ -84,10 +84,10 @@ function buildGraph(
     target: e.to,
     label: e.label,
     animated: true,
-    markerEnd: { type: MarkerType.ArrowClosed, color: "#8b5cf6" },
-    style: { stroke: "#8b5cf6", strokeWidth: 1.5 },
-    labelStyle: { fill: "#64748b", fontSize: 11, fontWeight: 500 },
-    labelBgStyle: { fill: "#ffffff" },
+    markerEnd: { type: MarkerType.ArrowClosed, color: "#a78bfa" },
+    style: { stroke: "#a78bfa", strokeWidth: 1.5 },
+    labelStyle: { fill: "#94a3b8", fontSize: 11, fontWeight: 500 },
+    labelBgStyle: { fill: "#0a0a16" },
     labelBgPadding: [4, 2] as [number, number],
     labelBgBorderRadius: 4,
   }));
@@ -115,7 +115,7 @@ export default function Architecture({
 
   return (
     <div
-      className="my-8 rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden"
+      className="my-8 rounded-2xl border border-white/10 bg-ink-900 overflow-hidden"
       style={{ height }}
     >
       {mounted && (
@@ -132,7 +132,7 @@ export default function Architecture({
           nodesConnectable={false}
           edgesReconnectable={false}
         >
-          <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#cbd5e1" />
+          <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#2a2a3d" />
           <Controls showInteractive={false} />
         </ReactFlow>
       )}
