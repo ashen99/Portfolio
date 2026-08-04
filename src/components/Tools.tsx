@@ -39,11 +39,12 @@ const groups: Group[] = [
     blurb: "Boring, predictable, hard to break.",
     tools: [
       { slug: "nodedotjs", name: "Node.js" },
+      // Oracle's Java marks aren't distributable, so the OpenJDK logo stands in.
+      { slug: "openjdk", name: "Java" },
+      { slug: "springboot", name: "Spring Boot" },
       { slug: "fastapi", name: "FastAPI" },
       { slug: "postgresql", name: "PostgreSQL" },
       { slug: "supabase", name: "Supabase" },
-      { slug: "prisma", name: "Prisma" },
-      { slug: "redis", name: "Redis" },
     ],
   },
   {
